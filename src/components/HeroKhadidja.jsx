@@ -72,7 +72,7 @@ export default function HeroKhadidja() {
         <div className="tr-hero-video-overlay" />
       </div>
 
-      <div style={{ position: 'relative', zIndex: 5, maxWidth: 700 }}>
+      <div className="tr-hero-copy" style={{ position: 'relative', zIndex: 5 }}>
         <div className="tr-animate-badge" style={{ marginBottom: 18 }}>
           <span className="tr-badge">
             <span className="tr-badge-dot" />
@@ -81,7 +81,11 @@ export default function HeroKhadidja() {
         </div>
 
         <div className="tr-animate-h1 tr-hero-heading-row">
-          <h1 className="tr-hero-heading">{designer.name}</h1>
+          <h1 className="tr-hero-heading">
+            <span className="tr-hero-heading-name">{designer.firstName}</span>
+            <span className="tr-hero-heading-space"> </span>
+            <span className="tr-hero-heading-name">{designer.name.replace(designer.firstName, '').trim()}</span>
+          </h1>
           <Link to="/about" className="tr-arrow-hover-zone" aria-label={t('hero.aboutMeAria')}>
             <span className="tr-arrow-line" aria-hidden />
             <span className="tr-arrow-col">
