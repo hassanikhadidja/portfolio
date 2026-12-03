@@ -2,7 +2,7 @@
 
 .projectsPage-gridSection {
   position: relative;
-  padding: 60px 5% 120px;
+  padding: 40px 5% 48px;
   background: #050505;
   overflow: hidden;
   border-top: 1px solid #1d1d1d;
@@ -51,36 +51,47 @@
   margin: 0 auto;
 }
 
-.projectsPage-masonry {
-  column-count: 2;
-  column-gap: 14px;
+.projectsPage-masonry,
+.homeProjects-masonry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .homeProjects-section {
-  padding: 48px 4% 96px;
+  padding: 32px 4% 48px;
   background: #050505;
   border-top: 1px solid #1d1d1d;
 }
 
 .homeProjects-inner {
-  max-width: 1320px;
+  max-width: 960px;
   margin: 0 auto;
-}
-
-.homeProjects-masonry {
-  column-count: 1;
-  column-gap: 28px;
 }
 
 @media (min-width: 900px) {
   .homeProjects-masonry {
-    column-count: 2;
-    column-gap: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .projectsPage-masonry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 
-@media (max-width: 720px) {
-  .projectsPage-masonry {
-    column-count: 1;
+@media (max-width: 520px) {
+  .projectsPage-gridSection {
+    padding: 28px 4% 32px;
+  }
+
+  .projectsPage-masonry,
+  .homeProjects-masonry {
+    gap: 8px;
+  }
+
+  .homeProjects-section {
+    padding: 24px 4% 32px;
   }
 }

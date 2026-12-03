@@ -1,13 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 import ScrollReveal from '../components/ScrollReveal';
 import AboutHeroSection from '../components/AboutHeroSection';
+import ProjectCard from '../components/ProjectCard';
 import { useLanguage } from '../i18n/LanguageContext';
-import { imgUrl } from '../utils/media';
-import ProjectArrowIcon from '../components/ProjectArrowIcon';
 import './ProjectsHero.css';
 import './AboutPage.css';
+import './ProjectsGrid.css';
 
 const showcaseBase = [
   {
@@ -20,7 +20,7 @@ const showcaseBase = [
   },
   {
     slug: 'wellnest',
-    name: 'WELLNEST — بيت العافية',
+    name: 'WELLNEST · بيت العافية',
     stackKey: 'website',
     bg: 'linear-gradient(135deg, #14241c 0%, #2a4034 45%, #0e1612 100%)',
     title: 'WELLNEST',
@@ -64,13 +64,15 @@ const showcaseBase = [
 
 export default function About() {
   const { t } = useLanguage();
-  const [hoverCta, setHoverCta] = useState({ visible: false, x: 0, y: 0, cardName: '' });
 
   const showcaseProjects = useMemo(
     () =>
       showcaseBase.map((p) => ({
-        ...p,
-        stack: p.stackKey === 'landing' ? t('about.stackLanding') : t('about.stackWebsite'),
+        slug: p.slug,
+        title: p.name,
+        category: p.stackKey === 'landing' ? t('about.stackLanding') : t('about.stackWebsite'),
+        color: p.bg,
+        media: { image: p.image, video: p.video },
       })),
     [t]
   );
@@ -85,147 +87,41 @@ export default function About() {
     ];
   }, [t]);
 
-  const handleProjectHoverMove = (e, cardName) => {
-    const cardRect = e.currentTarget.getBoundingClientRect();
-    setHoverCta({
-      visible: true,
-      x: e.clientX - cardRect.left,
-      y: e.clientY - cardRect.top,
-      cardName,
-    });
-  };
-
-  const hideProjectHover = () => {
-    setHoverCta((prev) => ({ ...prev, visible: false }));
-  };
-
   return (
     <PageTransition>
       <AboutHeroSection />
 
-      <section className="aboutPage-showcase" style={{ padding: '96px 5%', background: '#050505', borderTop: '1px solid #1d1d1d' }}>
-        <div style={{ maxWidth: 1120, margin: '0 auto' }}>
+      <section className="aboutPage-showcase" style={{ padding: '56px 5% 48px', background: '#050505', borderTop: '1px solid #1d1d1d' }}>
+        <div style={{ maxWidth: 960, margin: '0 auto' }}>
           <ScrollReveal>
-            <div className="aboutPage-showcaseTitle" style={{ textAlign: 'center', marginBottom: 40 }}>
+            <div className="aboutPage-showcaseTitle" style={{ textAlign: 'center', marginBottom: 20 }}>
               <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: 'clamp(34px, 5vw, 60px)', color: '#fff', lineHeight: 1.15 }}>{t('about.workingOn')}</h2>
             </div>
           </ScrollReveal>
-          <p className="aboutPage-showcaseLead" style={{ color: 'var(--text-muted)', fontSize: 15, maxWidth: 620, margin: '0 auto 26px', textAlign: 'center' }}>
+          <p className="aboutPage-showcaseLead" style={{ color: 'var(--text-muted)', fontSize: 15, maxWidth: 620, margin: '0 auto 18px', textAlign: 'center' }}>
             {t('about.showcaseLead')}
           </p>
-          <div style={{ columnCount: 2, columnGap: 14 }}>
-            {showcaseProjects.map((p) => (
-              <ScrollReveal key={p.slug}>
-                <div style={{ breakInside: 'avoid', marginBottom: 14 }}>
-                  <Link
-                    to={`/projects/${p.slug}`}
-                    onMouseMove={(e) => handleProjectHoverMove(e, p.name)}
-                    onMouseEnter={(e) => handleProjectHoverMove(e, p.name)}
-                    onMouseLeave={hideProjectHover}
-                    style={{
-                      position: 'relative',
-                      borderRadius: 20,
-                      overflow: 'hidden',
-                      background: '#101010',
-                      border: '1px solid #222',
-                      display: 'block',
-                      textDecoration: 'none',
-                      color: 'inherit',
-                    }}
-                  >
-                    {p.video ? (
-                      <div style={{ background: '#0f0f0f' }}>
-                        <video
-                          src={p.video}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          style={{
-                            width: '100%',
-                            height: 'auto',
-                            display: 'block',
-                            objectFit: 'contain',
-                          }}
-                        />
-                      </div>
-                    ) : p.image ? (
-                      <div style={{ background: '#0f0f0f' }}>
-                        <img
-                          src={imgUrl(p.image, { width: 900 })}
-                          alt={p.name}
-                          loading="lazy"
-                          decoding="async"
-                          style={{
-                            width: '100%',
-                            height: 'auto',
-                            display: 'block',
-                            objectFit: 'contain',
-                          }}
-                        />
-                      </div>
-                    ) : (
-                      <div
-                        style={{
-                          minHeight: 210,
-                          background: p.bg,
-                        }}
-                      />
-                    )}
-                    {hoverCta.visible && hoverCta.cardName === p.name && (
-                      <div
-                        style={{
-                          position: 'absolute',
-                          left: hoverCta.x,
-                          top: hoverCta.y,
-                          transform: 'translate(-50%, -50%)',
-                          pointerEvents: 'none',
-                          background: 'rgba(8,8,8,0.62)',
-                          border: '1px solid rgba(255,255,255,0.18)',
-                          color: '#fff',
-                          borderRadius: 9999,
-                          padding: '10px 16px',
-                          fontSize: 12,
-                          letterSpacing: '0.06em',
-                          textTransform: 'uppercase',
-                          backdropFilter: 'blur(6px)',
-                          WebkitBackdropFilter: 'blur(6px)',
-                          zIndex: 4,
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {t('common.viewProject')}
-                      </div>
-                    )}
-                    <div style={{ padding: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                      <span style={{ color: 'var(--text-muted)', fontSize: 13 }}>
-                        {p.name} — {p.stack}
-                      </span>
-                      <span style={{ width: 32, height: 32, borderRadius: '50%', background: '#202020', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
-                        <ProjectArrowIcon size={15} />
-                      </span>
-                    </div>
-                  </Link>
-                </div>
-              </ScrollReveal>
+          <div className="projectsPage-masonry">
+            {showcaseProjects.map((p, i) => (
+              <ProjectCard key={p.slug} project={p} index={i} media={p.media} />
             ))}
           </div>
-          <div className="aboutPage-showcaseCta" style={{ textAlign: 'center', marginTop: 28 }}>
+          <div className="aboutPage-showcaseCta" style={{ textAlign: 'center', marginTop: 20 }}>
             <Link to="/projects" className="btn-outline">{t('common.viewProjects')}</Link>
           </div>
         </div>
       </section>
 
-      <section className="aboutPage-why" style={{ padding: '96px 5%', borderTop: '1px solid #1d1d1d', background: '#090909' }}>
+      <section className="aboutPage-why" style={{ padding: '56px 5% 48px', borderTop: '1px solid #1d1d1d', background: '#090909' }}>
         <div style={{ maxWidth: 1120, margin: '0 auto' }}>
           <ScrollReveal>
-            <div className="aboutPage-whyHead" style={{ textAlign: 'center', marginBottom: 40 }}>
+            <div className="aboutPage-whyHead" style={{ textAlign: 'center', marginBottom: 20 }}>
               <span className="section-label block mb-4">{t('about.whyChoose')}</span>
               <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: 'clamp(34px, 5vw, 60px)', color: '#fff', lineHeight: 1.15 }}>{t('about.whyPartner')}</h2>
             </div>
           </ScrollReveal>
 
-          <p className="aboutPage-whyLead" style={{ color: 'var(--text-muted)', textAlign: 'center', margin: '0 auto 24px', maxWidth: 560 }}>
+          <p className="aboutPage-whyLead" style={{ color: 'var(--text-muted)', textAlign: 'center', margin: '0 auto 18px', maxWidth: 560 }}>
             {t('about.whyPartnerLead')}
           </p>
           <div style={{ display: 'grid', gap: 12 }}>

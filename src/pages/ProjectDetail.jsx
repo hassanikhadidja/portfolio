@@ -1,12 +1,13 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 import ScrollReveal from '../components/ScrollReveal';
+import ProjectCard from '../components/ProjectCard';
 import { getProjectDetail, getRelatedProjects } from '../data/projectDetails';
 import { useLanguage } from '../i18n/LanguageContext';
 import { localizeProjectDetail } from '../i18n/useLocalizedContent';
 import { FONT_PROJECT_DETAIL, loadGoogleFont } from '../utils/loadFonts';
-import ProjectArrowIcon from '../components/ProjectArrowIcon';
+import '../pages/ProjectsGrid.css';
 
 const serif = "'Cormorant Garamond', serif";
 const display = "'Bebas Neue', sans-serif";
@@ -15,6 +16,75 @@ const muted = '#9a9590';
 const muted2 = '#7a7570';
 const cardBg = '#111';
 const border = '#1e1e1e';
+
+function SilverStar({ id }) {
+  const gradId = `case-star-${id}`;
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden style={{ flexShrink: 0, marginTop: 3 }}>
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#f4f4fa" />
+          <stop offset="45%" stopColor="#c8c8d6" />
+          <stop offset="100%" stopColor="#8a8a9a" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12 2.4l2.55 6.2 6.75.55-5.15 4.45 1.55 6.55L12 16.7 6.3 20.15l1.55-6.55L2.7 9.15l6.75-.55L12 2.4z"
+        fill={`url(#${gradId})`}
+        style={{
+          filter: 'drop-shadow(0 0 4px rgba(210, 215, 235, 0.45)) drop-shadow(0 0 10px rgba(140, 145, 170, 0.25))',
+        }}
+      />
+    </svg>
+  );
+}
+
+function CasePoints({ items }) {
+  const uid = useId().replace(/:/g, '');
+  const list = Array.isArray(items) ? items : items ? [items] : [];
+  if (!list.length) return null;
+  return (
+    <ul
+      style={{
+        listStyle: 'none',
+        margin: '4px 0 8px',
+        padding: 0,
+        maxWidth: 720,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 10,
+      }}
+    >
+      {list.map((item, i) => (
+        <li
+          key={`${uid}-${i}`}
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: 12,
+            padding: '12px 14px',
+            borderRadius: 12,
+            border: '1px solid rgba(255, 255, 255, 0.06)',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.012) 100%)',
+          }}
+        >
+          <SilverStar id={`${uid}-${i}`} />
+          <span
+            style={{
+              fontFamily: sans,
+              fontSize: 14.5,
+              lineHeight: 1.55,
+              color: 'rgba(232, 230, 225, 0.82)',
+              letterSpacing: '0.01em',
+            }}
+          >
+            {item}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** Goal / process / result media: same width as the result video (full content column, no 900px cap on laptop). */
 const caseStudyMediaFrame = {
@@ -331,18 +401,19 @@ export default function ProjectDetail() {
   const { lang, t } = useLanguage();
   const rawDetail = slug ? getProjectDetail(slug) : null;
   const detail = useMemo(() => localizeProjectDetail(rawDetail, lang), [rawDetail, lang]);
-  const [hoverCta, setHoverCta] = useState({ visible: false, x: 0, y: 0, cardSlug: '' });
-
   const related = useMemo(
     () =>
       getRelatedProjects(slug, 4).map((r) => ({
-        ...r,
-        stack:
+        slug: r.slug,
+        title: r.name,
+        category:
           lang === 'fr'
             ? r.stack === 'Landing page'
               ? t('about.stackLanding')
               : t('about.stackWebsite')
             : r.stack,
+        color: r.bg,
+        media: { image: r.image, video: r.video },
       })),
     [slug, lang, t]
   );
@@ -350,19 +421,6 @@ export default function ProjectDetail() {
   if (!detail) {
     return <Navigate to="/projects" replace />;
   }
-
-  const handleProjectHoverMove = (e, cardSlug) => {
-    const cardRect = e.currentTarget.getBoundingClientRect();
-    setHoverCta({
-      visible: true,
-      x: e.clientX - cardRect.left,
-      y: e.clientY - cardRect.top,
-      cardSlug,
-    });
-  };
-  const hideProjectHover = () => {
-    setHoverCta((prev) => ({ ...prev, visible: false }));
-  };
   const liveUrl = detail.liveUrl;
   const heroImage = detail.heroFrameImage;
   const gradient = detail.heroGradient || 'linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%)';
@@ -505,7 +563,7 @@ export default function ProjectDetail() {
         <section style={{ padding: '0 clamp(24px, 6vw, 80px) clamp(48px, 8vw, 80px)' }}>
           <ScrollReveal>
             <ContentCard icon={<CaseSectionIcon variant="goal" />} number="1" title={t('projectDetail.theGoal')}>
-              <p style={{ fontSize: 15, lineHeight: 1.75, color: muted2, maxWidth: 900, whiteSpace: 'pre-line' }}>{detail.goalText}</p>
+              <CasePoints items={detail.goalText} />
               {detail.goalVideo ? (
                 <div style={caseStudyVideoFrame}>
                   <video
@@ -530,7 +588,7 @@ export default function ProjectDetail() {
         <section style={{ padding: '0 clamp(24px, 6vw, 80px) clamp(48px, 8vw, 80px)' }}>
           <ScrollReveal>
             <ContentCard icon={<CaseSectionIcon variant="process" />} number="2" title={t('projectDetail.theProcess')}>
-              <p style={{ fontSize: 15, lineHeight: 1.75, color: muted2, maxWidth: 900, whiteSpace: 'pre-line' }}>{detail.processText}</p>
+              <CasePoints items={detail.processText} />
               {detail.processVideo ? (
                 <div style={caseStudyVideoFrame}>
                   <video
@@ -556,7 +614,7 @@ export default function ProjectDetail() {
         <section style={{ padding: '0 clamp(24px, 6vw, 80px) clamp(64px, 10vw, 100px)' }}>
           <ScrollReveal>
             <ContentCard icon={<CaseSectionIcon variant="result" />} number="3" title={t('projectDetail.theResult')}>
-              <p style={{ fontSize: 15, lineHeight: 1.75, color: muted2, maxWidth: 900, whiteSpace: 'pre-line' }}>{detail.resultText}</p>
+              <CasePoints items={detail.resultText} />
               {detail.resultVideo ? (
                 <div style={caseStudyVideoFrame}>
                   <video
@@ -575,7 +633,7 @@ export default function ProjectDetail() {
           </ScrollReveal>
         </section>
 
-        <section style={{ padding: '96px 5%', background: '#050505', borderTop: '1px solid #1d1d1d' }}>
+        <section style={{ padding: '48px 5% 40px', background: '#050505', borderTop: '1px solid #1d1d1d' }}>
           <div style={{ maxWidth: 1120, margin: '0 auto' }}>
             <ScrollReveal>
               <div style={{ textAlign: 'center', marginBottom: 40 }}>
@@ -584,110 +642,9 @@ export default function ProjectDetail() {
               <p style={{ color: 'var(--text-muted)', fontSize: 15, maxWidth: 620, margin: '0 auto 26px', textAlign: 'center' }}>
                 More selected work — open any card for the full case study.
               </p>
-              <div style={{ columnCount: 2, columnGap: 14 }}>
-                {related.map((r) => (
-                  <ScrollReveal key={r.slug}>
-                    <div style={{ breakInside: 'avoid', marginBottom: 14 }}>
-                      <Link
-                        to={`/projects/${r.slug}`}
-                        onMouseMove={(e) => handleProjectHoverMove(e, r.slug)}
-                        onMouseEnter={(e) => handleProjectHoverMove(e, r.slug)}
-                        onMouseLeave={hideProjectHover}
-                        style={{
-                          position: 'relative',
-                          borderRadius: 20,
-                          overflow: 'hidden',
-                          background: '#101010',
-                          border: '1px solid #222',
-                          display: 'block',
-                          textDecoration: 'none',
-                          color: 'inherit',
-                        }}
-                      >
-                        {r.video ? (
-                          <div style={{ background: '#0f0f0f' }}>
-                            <video
-                              src={r.video}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
-                              style={{
-                                width: '100%',
-                                height: 'auto',
-                                display: 'block',
-                                objectFit: 'contain',
-                              }}
-                            />
-                          </div>
-                        ) : r.image ? (
-                          <div style={{ background: '#0f0f0f' }}>
-                            <img
-                              src={r.image}
-                              alt={r.name}
-                              style={{
-                                width: '100%',
-                                height: 'auto',
-                                display: 'block',
-                                objectFit: 'contain',
-                              }}
-                            />
-                          </div>
-                        ) : (
-                          <div
-                            style={{
-                              minHeight: 210,
-                              background: r.bg,
-                            }}
-                          />
-                        )}
-                        {hoverCta.visible && hoverCta.cardSlug === r.slug && (
-                          <div
-                            style={{
-                              position: 'absolute',
-                              left: hoverCta.x,
-                              top: hoverCta.y,
-                              transform: 'translate(-50%, -50%)',
-                              pointerEvents: 'none',
-                              background: 'rgba(8,8,8,0.62)',
-                              border: '1px solid rgba(255,255,255,0.18)',
-                              color: '#fff',
-                              borderRadius: 9999,
-                              padding: '10px 16px',
-                              fontSize: 12,
-                              letterSpacing: '0.06em',
-                              textTransform: 'uppercase',
-                              backdropFilter: 'blur(6px)',
-                              WebkitBackdropFilter: 'blur(6px)',
-                              zIndex: 4,
-                              whiteSpace: 'nowrap',
-                            }}
-                          >
-                            {t('common.viewProject')}
-                          </div>
-                        )}
-                        <div style={{ padding: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                          <span style={{ color: 'var(--text-muted)', fontSize: 13 }}>
-                            {r.name} — {r.stack}
-                          </span>
-                          <span
-                            style={{
-                              width: 32,
-                              height: 32,
-                              borderRadius: '50%',
-                              background: '#202020',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              color: '#fff',
-                            }}
-                          >
-                            <ProjectArrowIcon size={15} />
-                          </span>
-                        </div>
-                      </Link>
-                    </div>
-                  </ScrollReveal>
+              <div className="projectsPage-masonry">
+                {related.map((r, i) => (
+                  <ProjectCard key={r.slug} project={r} index={i} media={r.media} />
                 ))}
               </div>
               <div style={{ textAlign: 'center', marginTop: 28 }}>

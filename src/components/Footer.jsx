@@ -146,17 +146,18 @@ export default function Footer() {
         style={{
           background:
             'radial-gradient(ellipse 100% 85% at 50% 40%, rgba(52,52,52,0.52) 0%, rgba(20,20,20,0.8) 58%, #090909 100%)',
-          padding: '56px 5% 48px',
+          padding: '36px 5% 32px',
           borderTop: '1px solid var(--border)',
         }}
+        className="footer-cta-band"
       >
         <div
           style={{
             maxWidth: 1200,
             margin: '0 auto',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: 40,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: 28,
             alignItems: 'center',
           }}
         >
@@ -170,7 +171,7 @@ export default function Footer() {
                 padding: '6px 14px',
                 fontSize: 13,
                 color: 'rgba(255,255,255,0.78)',
-                marginBottom: 18,
+                marginBottom: 12,
               }}
             >
               {t('footer.letsConnect')}
@@ -178,17 +179,17 @@ export default function Footer() {
             <h2
               style={{
                 fontFamily: 'Playfair Display, serif',
-                fontSize: 'clamp(36px, 5.5vw, 72px)',
+                fontSize: 'clamp(32px, 5.5vw, 64px)',
                 color: 'var(--text-primary)',
                 lineHeight: 1.02,
-                marginBottom: 24,
+                marginBottom: 0,
               }}
             >
               {t('footer.growTogether')}{' '}
               <span style={{ color: 'var(--text-muted)' }}>{t('footer.together')}</span>
             </h2>
 
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 18 }}>
               <Link to="/projects" className="btn-outline">
                 {t('footer.seeAllProjects')}
               </Link>
@@ -199,9 +200,10 @@ export default function Footer() {
           </div>
 
           <div
+            className="footer-cta-mock"
             style={{
-              minHeight: 360,
-              borderRadius: 22,
+              minHeight: 280,
+              borderRadius: 18,
               overflow: 'hidden',
               border: '1px solid rgba(255,255,255,0.12)',
               background: 'linear-gradient(150deg, #070707 0%, #131313 58%, #0d0d0d 100%)',
@@ -332,9 +334,9 @@ export default function Footer() {
         </div>
       </section>
 
-      <footer className="site-footer" style={{ background: '#050505', padding: '80px 5% 18px' }}>
+      <footer className="site-footer" style={{ background: '#050505', padding: '48px 5% 18px' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <div style={{ marginBottom: 56 }}>
+          <div style={{ marginBottom: 36 }}>
             {lang === 'fr' ? (
               <>
                 <h2 style={{ ...headlineStyle, color: '#fff' }}>{t('footer.lets')}</h2>
@@ -376,13 +378,6 @@ export default function Footer() {
             <div>
               <p style={{ color: 'var(--text-muted)', fontSize: 13, marginBottom: 8 }}>{t('footer.social')}</p>
               <div style={{ display: 'flex', gap: 8 }}>
-                <FooterSocialIcon href={designer.socials.instagram} label="Instagram">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <rect x="2" y="2" width="20" height="20" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                  </svg>
-                </FooterSocialIcon>
                 <FooterSocialIcon href={designer.socials.linkedin} label="LinkedIn">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />

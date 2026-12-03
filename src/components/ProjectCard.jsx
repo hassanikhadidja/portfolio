@@ -1,152 +1,79 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { getProjectCover, getProjectDetail } from '../data/projectDetails';
 import { useLanguage } from '../i18n/LanguageContext';
 import { imgUrl, withCloudinary } from '../utils/media';
-import ProjectArrowIcon from './ProjectArrowIcon';
+import './ProjectCard.css';
 
-export default function ProjectCard({ project, index = 0, large = false }) {
+export default function ProjectCard({ project, index = 0, media }) {
   const { t } = useLanguage();
-  const [hoverCta, setHoverCta] = useState({ visible: false, x: 0, y: 0 });
-  const cover = getProjectCover(getProjectDetail(project.slug));
+  const cover = media || getProjectCover(getProjectDetail(project.slug));
   const previewVideo = cover.video
-    ? withCloudinary(cover.video, 'w_900,c_limit,q_auto:eco,vc_auto,f_mp4')
+    ? withCloudinary(cover.video, 'w_720,c_limit,q_auto:eco,vc_auto,f_mp4')
     : null;
-  const preview = cover.image ? imgUrl(cover.image, { width: large ? 1200 : 800 }) : null;
-
-  const cardRadius = large ? 28 : 20;
-  const footerPad = large ? 22 : 16;
-  const footerFont = large ? 15 : 13;
-  const arrowSize = large ? 40 : 32;
-  const fallbackMinH = large ? 320 : 210;
-  const mediaMinH = large ? 360 : undefined;
-
-  const handleMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setHoverCta({
-      visible: true,
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
-  const hideHover = () => {
-    setHoverCta((prev) => ({ ...prev, visible: false }));
-  };
+  const preview = cover.image ? imgUrl(cover.image, { width: 720 }) : null;
+  const title = project.title || project.name;
+  const category = project.category || project.stack || '';
+  const year = project.year || '';
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 28 }}
+    <motion.article
+      className="projectCard"
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1], delay: index * 0.06 }}
-      style={{ breakInside: 'avoid', marginBottom: large ? 28 : 14 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1], delay: index * 0.04 }}
     >
       <Link
         to={`/projects/${project.slug}`}
-        onMouseMove={handleMove}
-        onMouseEnter={handleMove}
-        onMouseLeave={hideHover}
-        style={{
-          position: 'relative',
-          borderRadius: cardRadius,
-          overflow: 'hidden',
-          background: '#101010',
-          border: '1px solid #222',
-          display: 'block',
-          textDecoration: 'none',
-          color: 'inherit',
-        }}
+        className="projectCard-link"
+        aria-label={`${t('common.viewProject')}: ${title}`}
       >
-        {previewVideo ? (
-          <div style={{ background: '#0f0f0f', minHeight: mediaMinH }}>
+        <div className="projectCard-frame">
+          {previewVideo ? (
             <video
+              className="projectCard-media"
               src={previewVideo}
               autoPlay
               muted
               loop
               playsInline
               preload="metadata"
-              style={{
-                width: '100%',
-                height: 'auto',
-                minHeight: mediaMinH,
-                display: 'block',
-                objectFit: large ? 'cover' : 'contain',
-              }}
             />
-          </div>
-        ) : preview ? (
-          <div style={{ background: '#0f0f0f', minHeight: mediaMinH }}>
+          ) : preview ? (
             <img
+              className="projectCard-media"
               src={preview}
-              alt={project.title}
+              alt=""
               loading={index < 2 ? 'eager' : 'lazy'}
               decoding="async"
               fetchPriority={index === 0 ? 'high' : 'auto'}
-              style={{
-                width: '100%',
-                height: 'auto',
-                minHeight: mediaMinH,
-                display: 'block',
-                objectFit: large ? 'cover' : 'contain',
-              }}
             />
+          ) : (
+            <div
+              className="projectCard-media projectCard-media--fallback"
+              style={{ background: project.color || project.bg || '#1a1a1a' }}
+              aria-hidden
+            />
+          )}
+
+          <div className="projectCard-scrim" aria-hidden />
+
+          {year ? <span className="projectCard-year">{year}</span> : null}
+
+          <div className="projectCard-info">
+            <div className="projectCard-copy">
+              <h3 className="projectCard-title">{title}</h3>
+              {category ? <p className="projectCard-sub">{category}</p> : null}
+            </div>
+            <span className="projectCard-go" aria-hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
           </div>
-        ) : (
-          <div
-            style={{
-              minHeight: fallbackMinH,
-              background: project.color,
-            }}
-          />
-        )}
-        {hoverCta.visible && (
-          <div
-            style={{
-              position: 'absolute',
-              left: hoverCta.x,
-              top: hoverCta.y,
-              transform: 'translate(-50%, -50%)',
-              pointerEvents: 'none',
-              background: 'rgba(8,8,8,0.62)',
-              border: '1px solid rgba(255,255,255,0.18)',
-              color: '#fff',
-              borderRadius: 9999,
-              padding: '10px 16px',
-              fontSize: 12,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              backdropFilter: 'blur(6px)',
-              WebkitBackdropFilter: 'blur(6px)',
-              zIndex: 4,
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {t('common.viewProject')}
-          </div>
-        )}
-        <div style={{ padding: footerPad, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-          <span style={{ color: 'var(--text-muted)', fontSize: footerFont }}>
-            {project.title} — {project.category}
-          </span>
-          <span
-            style={{
-              width: arrowSize,
-              height: arrowSize,
-              borderRadius: '50%',
-              background: '#202020',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#fff',
-            }}
-          >
-            <ProjectArrowIcon size={large ? 18 : 15} />
-          </span>
         </div>
       </Link>
-    </motion.div>
+    </motion.article>
   );
 }

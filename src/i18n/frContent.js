@@ -11,37 +11,37 @@ export const frContent = {
     {
       category: 'Design & Développement Web',
       description:
-        'E-commerce de luxe pour RACÈLIA — vitrine inspirée Chanel, catalogue multi-marques, panier, checkout, comptes et tableau de bord admin complet.',
+        'E-commerce de luxe pour RACÈLIA. Vitrine multi marques, panier, checkout, comptes et admin complet.',
     },
     {
       category: 'Design & Développement Web',
       description:
-        'Plateforme bien-être pour WELLNEST — questionnaire nutritionnel personnalisé, programmes par étape de vie, boutique, recettes et expérience bilingue FR/AR.',
+        'Plateforme bien-être WELLNEST. Questionnaire, programmes, boutique, recettes et expérience bilingue FR/AR.',
     },
     {
       category: 'Design & Développement Web',
       description:
-        'E-commerce 100 % sur mesure pour AJ BLOKS — 50+ jouets, comptes, panier, fidélité, wholesale, FAQ, blog et tableau de bord admin complet.',
+        'E-commerce sur mesure pour AJ BLOKS. 50+ jouets, comptes, fidélité, wholesale et admin complet.',
     },
     {
       category: 'Design & Développement Web',
       description:
-        'Boutique, tableau de bord admin, blog et e-mails automatisés pour une marque de beauté algérienne.',
+        'Boutique, admin, blog et e-mails automatisés pour une marque de beauté algérienne.',
     },
     {
       category: 'Web Design',
       description:
-        'Landing page arabophone et capture de commandes pour une marque de soins algérienne.',
+        'Landing arabophone et capture de commandes pour une marque de soins algérienne.',
     },
     {
       category: 'Design & Développement Web',
       description:
-        'Invitation mobile interactive avec intro, programme, RSVP, cartes, cadeaux et gestion d’invités optionnelle.',
+        'Invitation mobile interactive avec intro, programme, RSVP, cartes et cadeaux.',
     },
     {
       category: 'Design & Développement Web',
       description:
-        'Boutique fleuriste parisienne avec carrousel, catalogue filtrable, panier et paiement VISA. Mobile-first.',
+        'Boutique fleuriste parisienne avec carrousel, catalogue, panier et paiement VISA.',
     },
   ],
 
@@ -237,85 +237,149 @@ export const frContent = {
     racelia: {
       heroDesc: `Site e-commerce complet
 
-Site e-commerce de luxe sur mesure pour RACÈLIA, marque algérienne de sacs pour femmes : vitrine raffinée à l’identité noir, blanc et or inspirée Chanel, catalogue par collections, panier et checkout fluides, comptes clients, et tableau de bord admin pour gérer produits, commandes, clients et contenus.`,
+Boutique de luxe pour RACÈLIA, marque algérienne de sacs femme. Look inspiré Chanel, catalogue multi marques, panier, checkout, comptes et admin complet.`,
       serviceProvided: 'Design & Développement E-commerce',
-      goalText:
-        'Créer une plateforme e-commerce sur mesure pour RACÈLIA, marque algérienne partie des sacs femme et en expansion vers une marketplace multi-marques. L’objectif : une expérience d’achat élégante et de confiance pour découvrir les collections RACÈLIA et d’autres marques, commander en ligne et suivre les livraisons, avec un dashboard admin pour gérer marques, produits, stocks, commandes et clients — le tout from scratch, prêt à accueillir de nouvelles marques.',
-      processText:
-        'Conception et développement from scratch d’une vitrine responsive élégante (collections multi-marques, catégories et filtres, wishlist, panier, comptes, promotions, catalogue wholesale) et d’un dashboard admin complet (marques, produits, stocks, commandes, clients, livraisons, promotions, FAQ, retours, analytics). Intégration d’e-mails transactionnels et création de l’identité visuelle, bannières et assets marketing.',
-      resultText:
-        'Plateforme e-commerce mobile-optimisée opérationnelle : découverte des collections, commande, suivi et confirmations automatiques. Expérience d’achat fluide et dashboard admin autonome pour gérer marques, produits, stocks, commandes, clients, promotions, livraisons et SAV. Architecture scalable pour soutenir la croissance de RACÈLIA comme marketplace multi-marques en Algérie.',
+      goalText: [
+        'E-commerce sur mesure pour RACÈLIA, pensé pour les sacs et prêt à devenir une marketplace multi marques.',
+        'Parcours d’achat élégant pour découvrir, commander et suivre les livraisons.',
+        'Dashboard admin pour marques, produits, stocks, commandes et clients.',
+        'Construit from scratch et prêt à accueillir de nouvelles marques.',
+      ],
+      processText: [
+        'Vitrine responsive créée from scratch avec collections, filtres, wishlist, panier, comptes et wholesale.',
+        'Admin complet pour marques, stocks, commandes, clients, livraisons, promotions, FAQ, retours et analytics.',
+        'E-mails transactionnels plus identité visuelle, bannières et assets marketing.',
+      ],
+      resultText: [
+        'Boutique mobile live avec découverte, commande, suivi et confirmations automatiques.',
+        'Le client gère marques, stocks, commandes et SAV depuis l’admin sans aide technique.',
+        'Base scalable pour la croissance de RACÈLIA en marketplace multi marques en Algérie.',
+      ],
     },
     wellnest: {
-      heroDesc: `Plateforme bien-être & nutrition
+      heroDesc: `Plateforme bien-être et nutrition
 
-Plateforme bien-être et nutrition sur mesure pour WELLNEST (بيت العافية), marque algérienne au service des familles à chaque étape de la vie — questionnaire personnalisé, programmes sur mesure, boutique digitale, recettes, articles, et expérience bilingue français / arabe.`,
+Plateforme bilingue pour WELLNEST. Questionnaire personnalisé, programmes, boutique, recettes et articles en français et en arabe.`,
       serviceProvided: 'Design & Développement Web',
-      goalText:
-        'Créer une plateforme bien-être et nutrition complète pour WELLNEST (بيت العافية), marque algérienne qui accompagne les familles de la naissance à l’adolescence. Objectif : une expérience chaleureuse, rassurante et simple — questionnaire personnalisé, analyse nutritionnelle et lifestyle, programme sur mesure avec liste de courses et conseils. Programmes par étape de vie, boutique d’e-books, recettes, articles validés, comptes, prise de rendez-vous et newsletter, en français et en arabe — conçus from scratch, sans plateforme tierce.',
-      processText:
-        'Conception et développement from scratch d’un site bilingue FR/AR responsive avec questionnaire nutritionnel générant analyse, programme et liste de courses. Écosystème de contenus : programmes par étape de vie, boutique d’e-books, recettes, articles, newsletter, comptes clients, recherche, prise de rendez-vous et WhatsApp. Identité visuelle, logos, illustrations et mises en page pour une expérience chaleureuse et professionnelle.',
-      resultText:
-        'Plateforme bien-être mobile-optimisée opérationnelle : du questionnaire personnalisé à l’analyse, au programme et à la liste de courses. Accès simple aux conseils nutritionnels experts, programmes pour chaque étape de vie, recettes, e-books, articles, rendez-vous et WhatsApp. Interface bilingue, comptes clients et architecture scalable pour renforcer la marque WELLNEST auprès des familles en Algérie.',
+      goalText: [
+        'Plateforme bien-être chaleureuse pour les familles algériennes de la naissance à l’adolescence.',
+        'Questionnaire qui livre analyse, programme sur mesure et liste de courses.',
+        'Programmes par étape de vie, boutique d’e-books, recettes, articles, comptes, rendez-vous et newsletter.',
+        'Expérience bilingue FR/AR conçue from scratch.',
+      ],
+      processText: [
+        'Site FR/AR responsive avec questionnaire nutritionnel et plans générés.',
+        'Programmes, boutique, recettes, articles, newsletter, comptes, recherche, rendez-vous et WhatsApp.',
+        'Identité, logos, illustrations et mises en page pour un ton rassurant.',
+      ],
+      resultText: [
+        'Plateforme mobile live du questionnaire au programme et à la liste de courses.',
+        'Les familles trouvent conseils, contenus, rendez-vous et WhatsApp dans les deux langues.',
+        'Présence digitale plus forte pour WELLNEST en Algérie.',
+      ],
     },
     ajbloks: {
       heroDesc: `Site e-commerce complet
 
-Plateforme e-commerce 100 % sur mesure pour AJ BLOKS, fabricant et détaillant de jouets algérien : boutique en ligne, catalogue, comptes clients, panier, checkout, gestion des commandes, FAQ, blog, fidélité, promotions, e-mails automatisés et tableau de bord admin complet.`,
+Boutique sur mesure pour AJ BLOKS avec 50+ jouets, comptes, panier, fidélité, wholesale, FAQ, blog et admin complet.`,
       serviceProvided: 'Design & Développement E-commerce',
-      goalText:
-        'Créer une plateforme e-commerce complète pour AJ BLOKS, avec plus de 50 jouets, comptes clients, commandes en ligne, fidélité, wholesale, FAQ et un dashboard admin privé — le tout conçu et développé from scratch, sans Shopify.',
-      processText:
-        'Conception et développement from scratch d’une vitrine responsive family-friendly (20+ pages, 50+ jouets, filtres, panier, comptes, fidélité, wholesale) et d’un dashboard admin à 10 modules, avec e-mails transactionnels et identité visuelle ludique.',
-      resultText:
-        'Plateforme e-commerce mobile-optimisée opérationnelle, du parcours client à l’admin autonome. Plus de 20 pages front, architecture scalable et présence digitale professionnelle pour soutenir la croissance d’AJ BLOKS en Algérie.',
+      goalText: [
+        'Boutique ludique pour une marque de jouets algérienne avec plus de 50 produits.',
+        'Comptes, commandes en ligne, suivi, fidélité, promotions et wholesale.',
+        'Admin privé pour produits, stocks, commandes, clients et SAV.',
+        'Construit from scratch sans Shopify.',
+      ],
+      processText: [
+        'Vitrine family friendly avec 20+ pages, filtres, panier, fidélité et wholesale.',
+        'Admin à 10 modules avec analytics et e-mails transactionnels.',
+        'Identité visuelle, bannières et assets marketing.',
+      ],
+      resultText: [
+        'Boutique mobile live pour découverte, commande, suivi et confirmations.',
+        'L’équipe gère catalogue, commandes, fidélité et SAV depuis l’admin seule.',
+        'Architecture scalable pour la croissance d’AJ BLOKS en Algérie.',
+      ],
     },
     'badee-beauty': {
       heroDesc: `Site e-commerce complet
 
-Plateforme e-commerce sur mesure pour une marque cosmétique algérienne : boutique, catalogue, authentification, dashboard admin, blog et e-mails automatisés — conçus et développés from scratch.`,
+Boutique beauté sur mesure avec catalogue, comptes, admin, blog et e-mails automatisés, construite from scratch.`,
       serviceProvided: 'Design & Développement E-commerce',
-      goalText:
-        'Créer un site e-commerce complet pour BADEE Beauty (64+ produits), avec comptes, gestion des commandes et dashboard admin privé, sans dépendre de Shopify — design naturel, luxueux et pensé pour chaque femme algérienne.',
-      processText:
-        'UI complète from scratch (catalogue, filtres, wishlist, panier), dashboard admin (produits, commandes, blog, bannières, stats), EmailJS pour confirmations, et assets visuels générés avec l’IA.',
-      resultText:
-        'Boutique mobile-optimisée live : parcours complet, COD, e-mails automatiques, admin autonome. BADEE Beauty s’impose comme marque digitale crédible sur le marché beauté algérien.',
+      goalText: [
+        'Boutique en ligne pour BADEE Beauty avec 64+ produits soin, makeup et cheveux.',
+        'Comptes, gestion des commandes et admin privé sans Shopify.',
+        'Look naturel et luxueux pensé pour les femmes algériennes.',
+      ],
+      processText: [
+        'Vitrine avec filtres, wishlist, panier et identité rose et noir.',
+        'Admin pour produits, commandes, blog, bannières, utilisateurs et stats.',
+        'Confirmations EmailJS et assets visuels générés avec l’IA.',
+      ],
+      resultText: [
+        'Boutique mobile live du parcours à la confirmation e-mail et au paiement COD.',
+        'Le client pilote la boutique seul depuis l’admin.',
+        'Utilisateurs réels, commandes réelles et marque beauté plus crédible.',
+      ],
     },
     'bel-nco': {
-      heroDesc: `Landing page & système de commande
+      heroDesc: `Landing page et système de commande
 
-Landing page arabophone élégante pour une marque cosmétique algérienne, avec système de collecte de commandes automatisé.`,
+Landing arabophone pour un duo skincare algérien avec capture de commandes automatisée.`,
       serviceProvided: 'Design & Développement Landing Page',
-      goalText:
-        'Concevoir une landing arabe à fort taux de conversion pour BEL*NCO, capturant les commandes via un formulaire simple vers une feuille de calcul — esthétique premium et parcours mobile-first sans friction.',
-      processText:
-        'Layout bilingue RTL, parcours hero → produit → formulaire (nom, téléphone, adresse, wilaya), intégration Google Sheets avec horodatage automatique.',
-      resultText:
-        'Landing mobile-optimisée avec pipeline de commandes live vers Google Sheets. Prestige de marque préservé, commande en moins de 60 secondes.',
+      goalText: [
+        'Landing arabe à fort taux de conversion pour le Double Cleansing Ritual.',
+        'Commandes collectées via un formulaire simple vers une feuille de calcul.',
+        'Esthétique premium avec un parcours mobile first rapide.',
+      ],
+      processText: [
+        'Layout bilingue RTL avec tons neutres et typographie forte.',
+        'Parcours hero, produit, puis formulaire court.',
+        'Google Sheets branché pour enregistrer chaque commande avec horodatage.',
+      ],
+      resultText: [
+        'Landing mobile live avec pipeline de commandes dans Google Sheets.',
+        'Prestige de marque préservé et commande en moins de 60 secondes.',
+      ],
     },
     'digital-wedding-invitation-templates': {
       heroDesc:
-        'Invitation de mariage digitale interactive, mobile-first : intro animée, programme du jour, RSVP, liste de cadeaux, Google Maps et gestion d’invités optionnelle.',
+        'Invitation de mariage digitale interactive. Intro, programme, RSVP, cartes, cadeaux et gestion d’invités optionnelle.',
       serviceProvided: 'Design & Développement Web',
-      goalText:
-        'Remplacer les cartons papier par une alternative digitale premium aussi intime et élégante, couvrant histoire du couple, programme, lieu, dress code, cadeaux et RSVP via un seul lien — scalable en template commercial (Google Sheets ou dashboard admin).',
-      processText:
-        'UI mobile scrollable avec intro sceau de cire, illustrations botaniques, typographie calligraphique, programme chronométré, Google Maps, ajout calendrier, toggle FR/EN, module cadeaux, et deux tiers de livraison (Sheets ou dashboard invités).',
-      resultText:
-        'Invitation live partageable : RSVP, programme, directions et cadeaux sans quitter la page ni télécharger d’app.',
+      goalText: [
+        'Remplacer les cartons papier par une invitation digitale premium.',
+        'Un seul lien pour histoire, programme, lieu, dress code, cadeaux et RSVP.',
+        'Template vendable avec RSVP Sheets ou dashboard invités.',
+      ],
+      processText: [
+        'UI mobile avec intro sceau de cire, botanique et calligraphie.',
+        'Timeline, cartes, calendrier, toggle FR/EN et module cadeaux.',
+        'Deux niveaux de livraison Sheets ou dashboard invités.',
+      ],
+      resultText: [
+        'Invitation live partageable, chaleureuse et fonctionnelle.',
+        'Les invités RSVP, voient le programme, les directions et les cadeaux sur une page.',
+      ],
     },
     'florea-paris-florist': {
       heroDesc: `Site e-commerce fleuriste
 
-Boutique fleuriste élégante, mobile-first : loader animé, carrousel de bouquets, catalogue filtrable, panier, checkout VISA, infos livraison et formulaires de contact.`,
+Boutique fleuriste parisienne élégante avec carrousel, catalogue, panier et checkout VISA. Mobile first.`,
       serviceProvided: 'Design & Développement E-commerce',
-      goalText:
-        'Donner à Floréa une présence digitale premium : parcourir, choisir et commander des bouquets depuis un seul lien, avec identité romantique et e-commerce pratique (panier, VISA ou espèces, persistance).',
-      processText:
-        'UI florale Next.js : carrousel, catalogue par onglets, pages produits, panier slide-out (localStorage), checkout VISA/espèces, App Router et pages SSG /bouquet/[id].',
-      resultText:
-        'Site fleuriste live et responsive : catalogue, détail produit, panier et checkout dans le navigateur — template scalable prêt pour un vrai prestataire de paiement.',
+      goalText: [
+        'Transformer la brochure Floréa en tunnel de vente sur un seul lien.',
+        'Montrer identité, offres, catalogue, livraison et contact en mobile first.',
+        'Panier, VISA ou espèces, et persistance du panier entre les visites.',
+      ],
+      processText: [
+        'UI florale Next.js avec carrousel, catalogue par onglets et pages produits.',
+        'Panier slide out avec localStorage et checkout VISA ou espèces.',
+        'Routes App Router et pages SSG bouquet depuis une seule source de données.',
+      ],
+      resultText: [
+        'Site fleuriste live et responsive pour parcourir, panier et checkout.',
+        'Déploiement rapide et prêt pour un vrai prestataire de paiement.',
+        'Template élégant adapté aux commandes quotidiennes à Paris.',
+      ],
     },
   },
 };

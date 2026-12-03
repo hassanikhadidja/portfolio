@@ -29,7 +29,7 @@ export default function Home() {
         <div className="homeProjects-inner">
           <div className="homeProjects-masonry">
             {projects.map((p, i) => (
-              <ProjectCard key={p.id} project={p} index={i} large />
+              <ProjectCard key={p.id} project={p} index={i} />
             ))}
           </div>
         </div>

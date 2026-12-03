@@ -257,3 +257,18 @@ body::after {
     border-radius: 0 !important;
   }
 }
+
+/* Footer — tighter band on phones (cuts gap before “Let’s Grow”) */
+@media (max-width: 640px) {
+  .footer-cta-band {
+    padding: 28px 5% 24px !important;
+  }
+
+  .footer-cta-mock {
+    display: none !important;
+  }
+
+  .site-footer {
+    padding-top: 36px !important;
+  }
+}

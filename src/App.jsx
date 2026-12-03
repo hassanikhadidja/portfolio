@@ -132,13 +132,16 @@ export default function App() {
           {showIntro && <IntroSplash key="intro" onDone={() => setShowIntro(false)} />}
         </AnimatePresence>
         {(ready || !showIntro) && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+          <>
+            {/* Keep fixed chrome outside motion wrappers so position:fixed stays viewport-stable */}
             <PillNavbar />
-            <main className="app-main" style={{ minHeight:'100vh' }}>
-              <AnimatedRoutes />
-            </main>
-            <Footer />
-          </motion.div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+              <main className="app-main" style={{ minHeight: '70vh' }}>
+                <AnimatedRoutes />
+              </main>
+              <Footer />
+            </motion.div>
+          </>
         )}
       </LanguageProvider>
     </BrowserRouter>
