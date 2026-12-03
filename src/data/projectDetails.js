@@ -11,6 +11,7 @@ Luxury storefront for RACÈLIA, an Algerian women’s bag brand. Chanel inspired
     serviceProvided: 'E-Commerce Design & Development',
     mockupTicker: 'LUXURY · MULTI-BRAND · ADMIN · CART · CHECKOUT',
     liveUrl: 'https://racelia-f-bnhu.vercel.app/',
+    codeUrl: 'https://github.com/hassanikhadidja/racelia-F',
     heroFrameImage:
       'https://res.cloudinary.com/dbtkfjrvd/image/upload/v1792760077/Sans_titre_15_rybse7.png',
     mockupBrandWord: 'RACÈLIA',
@@ -49,6 +50,7 @@ Custom bilingual platform for WELLNEST. Personalized questionnaire, life stage p
     serviceProvided: 'Website Design & Development',
     mockupTicker: 'FR/AR · QUESTIONNAIRE · PROGRAMS · SHOP · WHATSAPP',
     liveUrl: 'https://wellnest-3jg3.vercel.app/',
+    codeUrl: 'https://github.com/hassanikhadidja/wellnest',
     heroFrameImage:
       'https://res.cloudinary.com/tui0hpy4/image/upload/v1792763142/Sans_titre_1_qwkumb.jpg',
     mockupBrandWord: 'WELLNEST',
@@ -87,6 +89,7 @@ Custom store for AJ BLOKS with 50+ toys, accounts, cart, loyalty, wholesale, FAQ
     serviceProvided: 'E-Commerce Design & Development',
     mockupTicker: '50+ TOYS · ADMIN · LOYALTY · WHOLESALE · EMAIL',
     liveUrl: 'https://ajbloks-frontend-3xpe.vercel.app/',
+    codeUrl: 'https://github.com/hassanikhadidja/ajbloks-frontend',
     heroFrameImage:
       'https://res.cloudinary.com/dbtkfjrvd/image/upload/v1784940769/og-image_mndyvf.png',
     mockupBrandWord: 'AJ BLOKS',
@@ -125,6 +128,7 @@ Custom beauty store with catalog, accounts, admin, blog, and automated emails, b
     serviceProvided: 'E-Commerce Design & Development',
     mockupTicker: '64+ PRODUCTS · ADMIN · BLOG · EMAILJS · COD',
     liveUrl: 'https://badee-beauty-frontend.vercel.app/',
+    codeUrl: 'https://github.com/hassanikhadidja/BADEE-BEAUTY-FRONTEND',
     heroFrameImage:
       'https://res.cloudinary.com/dbtkfjrvd/image/upload/v1778715273/Design_sans_titre_19_y1fvkv.png',
     mockupBrandWord: 'BADEE',
@@ -163,6 +167,7 @@ Arabic first landing for an Algerian skincare duo with automated order capture.`
     serviceProvided: 'Landing Page Design & Development',
     mockupTicker: 'RTL · ARABIC · GOOGLE SHEETS · MOBILE FIRST',
     liveUrl: 'https://friendly-cassata-700933.netlify.app/',
+    codeUrl: 'https://github.com/hassanikhadidja/landing-page-blenco',
     heroFrameImage:
       'https://res.cloudinary.com/dbtkfjrvd/image/upload/v1778710739/Design_sans_titre_16_kzdgz0.png',
     mockupBrandWord: 'BEL*NCO',
@@ -198,6 +203,7 @@ Arabic first landing for an Algerian skincare duo with automated order capture.`
     serviceProvided: 'Website Design & Development',
     mockupTicker: 'RSVP · MAPS · GIFTS · FR/EN · TEMPLATE',
     liveUrl: 'https://wedding-card-demo2-o6bz.vercel.app/page1.html',
+    codeUrl: 'https://github.com/hassanikhadidja/wedding-card-demo2',
     heroFrameImage:
       'https://res.cloudinary.com/dbtkfjrvd/image/upload/v1778697569/Ajouter_un_titre_tupasa.png',
     mockupBrandWord: 'Alex & Diane',

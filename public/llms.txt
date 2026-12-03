@@ -1,6 +1,6 @@
-# Berry Studio - Web Design & Development
+# Khadidja Hassani - Web Design & Development
 
-> Berry Studio builds modern, high-performance websites and apps with React, Next.js, Node.js, and MongoDB for ambitious brands.
+> Khadidja Hassani builds modern, high-performance websites and apps with React, Next.js, Node.js, and MongoDB for ambitious brands.
 
 Portfolio of selected client work, services, and contact options. English and French. Base URL: https://portfolio-m38t.vercel.app
 

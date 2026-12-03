@@ -242,7 +242,7 @@ export default function Footer() {
                   marginBottom: 14,
                 }}
               >
-                Build With Berry Studio
+                Build With Khadidja
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, marginBottom: 16 }}>
                 {[

@@ -1,9 +1,9 @@
 /** French overlays merged onto English content.js / projectDetails */
 export const frContent = {
   designer: {
-    introSplashTitle: 'Studio de design & développement web',
+    introSplashTitle: 'Design & développement web',
     bioLong:
-      'Nous aidons les startups et les marques à créer des sites web propres et performants qui reflètent leur vraie valeur. En combinant un design solide et une UX intelligente, nous construisons des expériences qui attirent, engagent et convertissent.',
+      'J’aide les startups et les marques à créer des sites web propres et performants qui reflètent leur vraie valeur. En combinant un design solide et une UX intelligente, je construis des expériences qui attirent, engagent et convertissent.',
     tagline: 'Studio de design',
   },
 
@@ -169,7 +169,7 @@ export const frContent = {
   features: [
     {
       title: 'Délais rapides',
-      description: 'La plupart des projets livrés en 2–4 semaines sans sacrifier la qualité.',
+      description: 'La plupart des projets livrés en 1–2 semaines, 3 semaines max, sans sacrifier la qualité.',
     },
     {
       title: 'Orienté conversion',
@@ -196,7 +196,7 @@ export const frContent = {
   faqs: [
     {
       q: 'Combien de temps dure un projet en moyenne ?',
-      a: 'La plupart des sites prennent 2–4 semaines du kick-off au lancement. Les sites ou applications plus larges avec fonctionnalités avancées, intégrations ou e-commerce prennent généralement 4–8 semaines. Je fournis un planning précis lors de l’appel découverte.',
+      a: 'La plupart des sites prennent 1–2 semaines du kick-off au lancement, 3 semaines maximum. Les sites plus larges avec fonctionnalités avancées, intégrations ou e-commerce restent dans cette fenêtre autant que possible. Je fournis un planning précis lors de l’appel découverte.',
     },
     {
       q: 'Travaillez-vous avec des clients dans le monde entier ?',

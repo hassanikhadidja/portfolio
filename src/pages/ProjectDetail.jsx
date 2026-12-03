@@ -422,6 +422,7 @@ export default function ProjectDetail() {
     return <Navigate to="/projects" replace />;
   }
   const liveUrl = detail.liveUrl;
+  const codeUrl = detail.codeUrl;
   const heroImage = detail.heroFrameImage;
   const gradient = detail.heroGradient || 'linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%)';
 
@@ -458,49 +459,95 @@ export default function ProjectDetail() {
                 {detail.heroTitle}
               </h1>
               <p style={{ fontSize: 16, lineHeight: 1.7, color: muted, maxWidth: 480, marginBottom: 40, whiteSpace: 'pre-line' }}>{detail.heroDesc}</p>
-              {liveUrl ? (
-                <a
-                  href={liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 10,
-                    background: '#1e1e1e',
-                    border: '1px solid #333',
-                    borderRadius: 50,
-                    padding: '14px 28px',
-                    fontSize: 15,
-                    fontWeight: 500,
-                    color: '#fff',
-                    textDecoration: 'none',
-                    transition: 'background .2s',
-                  }}
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <polygon points="10,8 16,12 10,16" />
-                  </svg>
-                  {t('projectDetail.livePreview')}
-                </a>
-              ) : (
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 10,
-                    background: '#161616',
-                    border: '1px solid #2a2a2a',
-                    borderRadius: 50,
-                    padding: '14px 28px',
-                    fontSize: 14,
-                    color: '#666',
-                  }}
-                >
-                  {t('projectDetail.liveOnRequest')}
-                </span>
-              )}
+              <div
+                className="pd-hero-actions"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  flexWrap: 'nowrap',
+                  gap: 10,
+                  alignItems: 'center',
+                  width: '100%',
+                }}
+              >
+                {liveUrl ? (
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pd-hero-action"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      background: '#1e1e1e',
+                      border: '1px solid #333',
+                      borderRadius: 50,
+                      padding: '12px 18px',
+                      fontSize: 14,
+                      fontWeight: 500,
+                      color: '#fff',
+                      textDecoration: 'none',
+                      transition: 'background .2s',
+                      whiteSpace: 'nowrap',
+                      flex: '0 1 auto',
+                    }}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <polygon points="10,8 16,12 10,16" />
+                    </svg>
+                    {t('projectDetail.livePreview')}
+                  </a>
+                ) : (
+                  <span
+                    className="pd-hero-action"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      background: '#161616',
+                      border: '1px solid #2a2a2a',
+                      borderRadius: 50,
+                      padding: '12px 18px',
+                      fontSize: 13,
+                      color: '#666',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {t('projectDetail.liveOnRequest')}
+                  </span>
+                )}
+                {codeUrl ? (
+                  <a
+                    href={codeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pd-hero-action"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      background: 'transparent',
+                      border: '1px solid rgba(255,255,255,0.22)',
+                      borderRadius: 50,
+                      padding: '12px 18px',
+                      fontSize: 14,
+                      fontWeight: 500,
+                      color: '#fff',
+                      textDecoration: 'none',
+                      transition: 'background .2s, border-color .2s',
+                      whiteSpace: 'nowrap',
+                      flex: '0 0 auto',
+                    }}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                      <path d="M12 2C6.48 2 2 6.59 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.22-3.37-1.22-.46-1.19-1.11-1.51-1.11-1.51-.91-.63.07-.62.07-.62 1 .08 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.05 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.33 9.33 0 0 1 12 6.82c.85 0 1.7.12 2.5.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.92-2.34 4.79-4.57 5.04.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.24C22 6.59 17.52 2 12 2z" />
+                    </svg>
+                    {t('projectDetail.viewCode')}
+                  </a>
+                ) : null}
+              </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(32px, 8vw, 60px)', marginTop: 52 }}>
                 <div>
                   <span style={{ fontSize: 12, color: '#5a5650', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: 6 }}>{t('projectDetail.client')}</span>

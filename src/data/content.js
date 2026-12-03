@@ -1,8 +1,8 @@
 export const designer = {
-  name: "Berry Studio",
-  firstName: "Berry",
+  name: "Khadidja Hassani",
+  firstName: "Khadidja",
   /** Navbar wordmark (Playfair italic, same treatment as About hero headline) */
-  navBrandText: "Berry Studio.",
+  navBrandText: "Khadidja Hassani.",
   calendlyUrl: "https://calendly.com/khadidja-khaoila-hassani/30min?month=2026-05",
   inquiryFormUrl: "https://tally.so/r/2EOglL",
   /** Full-bleed hero background (home) */
@@ -10,12 +10,12 @@ export const designer = {
     "https://res.cloudinary.com/dbtkfjrvd/video/upload/v1777759925/12665405_2088_720_60fps_ld3elk.mp4",
   tagline: "Design Studio",
   /** Intro splash on first load / refresh */
-  introSplashName: "Berry Studio",
-  introSplashTitle: "Web Design & Development Studio",
+  introSplashName: "Khadidja Hassani",
+  introSplashTitle: "Web Design & Development",
   /** Production site URL for Open Graph (override with VITE_SITE_URL) */
   siteUrl: "https://portfolio-m38t.vercel.app",
-  bio: "Berry Studio crafts stunning, conversion-focused websites for ambitious brands. Great design isn't just beautiful — it's built to perform.",
-  bioLong: "We help startups and brands create clean, high-performing websites that reflect their true value. Combining strong design with smart UX, we build experiences that attract, engage, and convert.",
+  bio: "I craft stunning, conversion-focused websites for ambitious brands. Great design isn't just beautiful — it's built to perform.",
+  bioLong: "I help startups and brands create clean, high-performing websites that reflect their true value. Combining strong design with smart UX, I build experiences that attract, engage, and convert.",
   location: "New York, USA",
   email: "buildwith.khadidja@gmail.com",
   /**
@@ -29,8 +29,8 @@ export const designer = {
   projects: "5",
   skills: ["Framer", "Webflow", "Shopify", "React", "UI/UX", "Branding"],
   /** Hosted CV PDF (GitHub release) */
-  cvUrl: "https://github.com/hassanikhadidja/Catalogues/releases/download/v2.0/CV_Hassani_Khadidja_Full_Stack.2.pdf",
-  cvFileName: "CV_Hassani_Khadidja_Full_Stack.2.pdf",
+  cvUrl: "https://github.com/hassanikhadidja/portfolio/releases/download/v.0/CV_Hassani_Khadidja_Full_Stack_.pdf",
+  cvFileName: "CV_Hassani_Khadidja_Full_Stack_.pdf",
   socials: {
     instagram: "#",
     linkedin: "https://www.linkedin.com/in/khadidja-hassani",
@@ -379,7 +379,7 @@ export const process = [
 ];
 
 export const features = [
-  { icon: "⚡", title: "Fast Turnarounds", description: "Most projects delivered in 2–4 weeks without sacrificing quality." },
+  { icon: "⚡", title: "Fast Turnarounds", description: "Most projects delivered in 1–2 weeks, 3 weeks max, without sacrificing quality." },
   { icon: "✦", title: "Conversion-Focused", description: "Every design decision is made with your business goals in mind." },
   { icon: "◈", title: "Premium Aesthetic", description: "Editorial-quality design that makes your brand unforgettable." },
   { icon: "◎", title: "Fully Responsive", description: "Pixel-perfect on every device, from mobile to 4K displays." },
@@ -407,7 +407,7 @@ export const pricing = [
 ];
 
 export const faqs = [
-  { q: "How long does a project typically take?", a: "Most websites take 2–4 weeks from kick-off to launch. Larger websites or applications with advanced features, custom integrations, or e-commerce typically take 4–8 weeks. I'll provide a precise timeline during our discovery call." },
+  { q: "How long does a project typically take?", a: "Most websites take 1–2 weeks from kick-off to launch, 3 weeks max. Larger sites with advanced features, integrations, or e-commerce stay in that window whenever possible. I share a precise timeline on the discovery call." },
   { q: "Do you work with clients worldwide?", a: "Absolutely! I work with clients globally. All meetings happen over Zoom and deliverables are handled digitally, so location is never a barrier." },
   { q: "What platforms do you build on?", a: "I specialize in React & Next.js, building custom-coded web applications tailored to your business. Every project is developed for performance, scalability, SEO, and a seamless user experience." },
   { q: "How does payment work?", a: "Projects are split into two payments: 50% upfront to secure your project and 50% upon final delivery. For clients in Algeria, I accept CCP and Edahabia. International clients can pay securely via PayPal or RedotPay." },

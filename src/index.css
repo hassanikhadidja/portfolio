@@ -198,6 +198,18 @@ body::after {
 .pd-case-fullbleed--collage > * {
   margin-top: 0 !important;
 }
+
+.pd-hero-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 10px;
+}
+
+.pd-hero-action {
+  white-space: nowrap;
+}
 @media (min-width: 901px) {
   .pd-hero-section {
     padding-left: 0 !important;
@@ -217,6 +229,11 @@ body::after {
     flex: 1 1 auto !important;
     padding-left: clamp(24px, 6vw, 80px);
     padding-right: clamp(24px, 6vw, 80px);
+  }
+
+  .pd-hero-actions {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
   }
   .pd-hero-mock {
     max-width: none !important;

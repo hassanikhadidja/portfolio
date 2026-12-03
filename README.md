@@ -1,25 +1,27 @@
 <p align="center">
-  <img src="docs/berry-studio-banner.jpg" alt="Berry Studio — Clean Design. Fast Code. Real Results." width="100%" />
+  <img src="docs/khadidja-banner.jpg" alt="Khadidja — Full-Stack Developer" width="100%" />
 </p>
 
-<h1 align="center">Berry Studio</h1>
+<h1 align="center">Khadidja Hassani</h1>
 
 <p align="center">
-  <strong>Clean design. Fast code. Real results.</strong><br />
-  A conversion-focused web studio portfolio — React, motion, and editorial polish.
+  <strong>Full-Stack Developer</strong><br />
+  Clean design. Fast code. Real results.
 </p>
 
 <p align="center">
-  <a href="https://portfolio-m38t.vercel.app"><img src="https://img.shields.io/badge/Live-portfolio--m38t.vercel.app-111111?style=for-the-badge&labelColor=F5C518&color=111111" alt="Live site" /></a>
+  <a href="https://portfolio-m38t.vercel.app"><img src="https://img.shields.io/badge/Live-portfolio--m38t.vercel.app-111111?style=for-the-badge&labelColor=E11D48&color=111111" alt="Live site" /></a>
   &nbsp;
-  <a href="https://tally.so/r/2EOglL"><img src="https://img.shields.io/badge/Project_Inquiry-Form-111111?style=for-the-badge&labelColor=F5C518&color=111111" alt="Project Inquiry Form" /></a>
+  <a href="https://tally.so/r/2EOglL"><img src="https://img.shields.io/badge/Project_Inquiry-Form-111111?style=for-the-badge&labelColor=E11D48&color=111111" alt="Project Inquiry Form" /></a>
+  &nbsp;
+  <a href="https://github.com/hassanikhadidja/portfolio/releases/download/v.0/CV_Hassani_Khadidja_Full_Stack_.pdf"><img src="https://img.shields.io/badge/CV-Download-111111?style=for-the-badge&labelColor=E11D48&color=111111" alt="Download CV" /></a>
 </p>
 
 ---
 
 ## What this is
 
-The public face of **Berry Studio** — a bilingual (EN / FR) portfolio that shows how we build: modern storefronts, brand sites, and performance-minded web apps. Less brochure, more proof.
+Personal portfolio for **Khadidja Hassani** — bilingual (EN / FR) work in modern storefronts, brand sites, and performance-minded web apps.
 
 Built with **React 19**, **Vite**, **Framer Motion**, and **Tailwind** — shipped on Vercel.
 
@@ -40,11 +42,11 @@ Built with **React 19**, **Vite**, **Framer Motion**, and **Tailwind** — shipp
 ## Stack
 
 ```text
-React 19  ·  Vite 8  ·  React Router  ·  Framer Motion
-Tailwind CSS  ·  Cloudinary media  ·  Vercel
+React  ·  Next.js  ·  Node.js  ·  MongoDB  ·  TypeScript
+Vite  ·  Framer Motion  ·  Tailwind CSS  ·  Cloudinary  ·  Vercel
 ```
 
-Also in the mix across client work: Next.js, Node, MongoDB, EmailJS, Klaviyo, n8n, and AI automation.
+Also across client work: EmailJS, Klaviyo, n8n, and AI automation.
 
 ---
 
@@ -94,10 +96,10 @@ Ready to build something that looks sharp and converts?
 
 **[Open the Project Inquiry Form →](https://tally.so/r/2EOglL)**
 
-Or reach out: [buildwith.khadidja@gmail.com](mailto:buildwith.khadidja@gmail.com) · [LinkedIn](https://www.linkedin.com/in/khadidja-hassani)
+Or reach out: [buildwith.khadidja@gmail.com](mailto:buildwith.khadidja@gmail.com) · [LinkedIn](https://www.linkedin.com/in/khadidja-hassani) · [CV](https://github.com/hassanikhadidja/portfolio/releases/download/v.0/CV_Hassani_Khadidja_Full_Stack_.pdf)
 
 ---
 
 <p align="center">
-  <sub>Berry Studio · I will build your dream website.</sub>
+  <sub>Khadidja Hassani · Full-Stack Developer</sub>
 </p>

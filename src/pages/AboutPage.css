@@ -6,7 +6,12 @@
 
 .aboutHero-intro {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
+}
+
+.aboutHero-section--home {
+  padding-top: 28px !important;
+  padding-bottom: 24px !important;
 }
 
 .aboutHero-badgeWrap {
@@ -196,7 +201,15 @@
   }
 
   .aboutHero-section--home {
-    padding: 28px 5% 28px !important;
+    padding: 16px 5% 16px !important;
+  }
+
+  .aboutHero-section--home .aboutHero-intro {
+    margin-bottom: 18px !important;
+  }
+
+  .aboutHero-section--home .aboutHero-projects {
+    margin-top: 20px;
   }
 
   .aboutHero-intro {

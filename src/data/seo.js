@@ -16,62 +16,62 @@ export const OG_IMAGE_HEIGHT = 630;
 
 export const DEFAULT_SEO = {
   en: {
-    title: 'Berry Studio — Web Design & Development',
+    title: 'Khadidja Hassani — Web Design & Development',
     description:
-      'Berry Studio builds fast, scalable websites and apps with React, Next.js, Node.js, and MongoDB for ambitious brands.',
-    siteName: 'Berry Studio',
+      'Khadidja Hassani builds fast, scalable websites and apps with React, Next.js, Node.js, and MongoDB for ambitious brands.',
+    siteName: 'Khadidja Hassani',
   },
   fr: {
-    title: 'Berry Studio — Design & développement web',
+    title: 'Khadidja Hassani — Design & développement web',
     description:
-      'Berry Studio crée des sites et apps rapides et scalables avec React, Next.js, Node.js et MongoDB pour les marques ambitieuses.',
-    siteName: 'Berry Studio',
+      'Khadidja Hassani crée des sites et apps rapides et scalables avec React, Next.js, Node.js et MongoDB pour les marques ambitieuses.',
+    siteName: 'Khadidja Hassani',
   },
 };
 
 export const ROUTE_SEO = {
   '/': {
-    en: { title: 'Berry Studio — Web Design & Development', description: DEFAULT_SEO.en.description },
-    fr: { title: 'Berry Studio — Design & développement web', description: DEFAULT_SEO.fr.description },
+    en: { title: 'Khadidja Hassani — Web Design & Development', description: DEFAULT_SEO.en.description },
+    fr: { title: 'Khadidja Hassani — Design & développement web', description: DEFAULT_SEO.fr.description },
   },
   '/about': {
     en: {
-      title: 'About — Berry Studio',
-      description: 'Background, process, and selected work from Berry Studio.',
+      title: 'About — Khadidja Hassani',
+      description: 'Background, process, and selected work from Khadidja Hassani.',
     },
     fr: {
-      title: 'À propos — Berry Studio',
-      description: 'Parcours, process et travaux sélectionnés de Berry Studio.',
+      title: 'À propos — Khadidja Hassani',
+      description: 'Parcours, process et travaux sélectionnés de Khadidja Hassani.',
     },
   },
   '/projects': {
     en: {
-      title: 'Projects — Berry Studio',
+      title: 'Projects — Khadidja Hassani',
       description: 'Selected web design and development projects: e-commerce, landing pages, SaaS, and more.',
     },
     fr: {
-      title: 'Projets — Berry Studio',
+      title: 'Projets — Khadidja Hassani',
       description: 'Projets web sélectionnés : e-commerce, landing pages, SaaS et plus encore.',
     },
   },
   '/services': {
     en: {
-      title: 'Services — Berry Studio',
+      title: 'Services — Khadidja Hassani',
       description: 'Web development packages: portfolios, business sites, SaaS, e-commerce, and SEO. Transparent pricing.',
     },
     fr: {
-      title: 'Services — Berry Studio',
+      title: 'Services — Khadidja Hassani',
       description: 'Packages de développement web : portfolios, sites pro, SaaS, e-commerce et SEO. Tarifs transparents.',
     },
   },
   '/contact': {
     en: {
-      title: 'Contact — Berry Studio',
-      description: 'Start a project with Berry Studio.',
+      title: 'Contact — Khadidja Hassani',
+      description: 'Start a project with Khadidja Hassani.',
     },
     fr: {
-      title: 'Contact — Berry Studio',
-      description: 'Lancez un projet avec Berry Studio.',
+      title: 'Contact — Khadidja Hassani',
+      description: 'Lancez un projet avec Khadidja Hassani.',
     },
   },
 };
@@ -79,27 +79,19 @@ export const ROUTE_SEO = {
 export function resolveSeo({ pathname, lang = 'en', projectTitle, projectDesc } = {}) {
   const locale = lang === 'fr' ? 'fr' : 'en';
   const defaults = DEFAULT_SEO[locale];
+  const route = ROUTE_SEO[pathname]?.[locale];
 
-  if (pathname?.startsWith('/projects/') && pathname !== '/projects') {
-    const name = projectTitle || 'Project';
+  if (pathname?.startsWith('/projects/') && projectTitle) {
     return {
-      title: `${name} — ${defaults.siteName}`,
-      description: (projectDesc || defaults.description).replace(/\s+/g, ' ').trim().slice(0, 200),
-      url: `${SITE_URL}${pathname}`,
-      image: OG_IMAGE,
+      title: `${projectTitle} — ${defaults.siteName}`,
+      description: projectDesc || defaults.description,
       siteName: defaults.siteName,
-      locale: locale === 'fr' ? 'fr_FR' : 'en_US',
     };
   }
 
-  const route = ROUTE_SEO[pathname] || ROUTE_SEO['/'];
-  const copy = route[locale] || route.en;
   return {
-    title: copy.title,
-    description: copy.description,
-    url: `${SITE_URL}${pathname === '/' ? '' : pathname}`,
-    image: OG_IMAGE,
+    title: route?.title || defaults.title,
+    description: route?.description || defaults.description,
     siteName: defaults.siteName,
-    locale: locale === 'fr' ? 'fr_FR' : 'en_US',
   };
 }

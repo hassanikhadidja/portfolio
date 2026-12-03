@@ -1,22 +1,22 @@
 {
   "specVersion": "1.0",
   "host": {
-    "displayName": "Berry Studio Portfolio",
+    "displayName": "Khadidja Hassani Portfolio",
     "identifier": "did:web:portfolio-m38t.vercel.app",
     "documentationUrl": "https://portfolio-m38t.vercel.app/llms.txt"
   },
   "entries": [
     {
       "identifier": "urn:air:portfolio-m38t.vercel.app:api:site",
-      "displayName": "Berry Studio Portfolio",
+      "displayName": "Khadidja Hassani Portfolio",
       "type": "application/openapi+json",
       "url": "https://portfolio-m38t.vercel.app/openapi.json",
-      "description": "OpenAPI map of portfolio pages and contact channels for Berry Studio.",
+      "description": "OpenAPI map of portfolio pages and contact channels for Khadidja Hassani.",
       "updatedAt": "2026-11-24",
       "representativeQueries": [
         "hire a web design studio for a React website",
-        "see custom e-commerce portfolio projects from Berry Studio",
-        "contact Berry Studio about a bilingual wellness or luxury brand site"
+        "see custom e-commerce portfolio projects from Khadidja Hassani",
+        "contact Khadidja Hassani about a bilingual wellness or luxury brand site"
       ]
     }
   ]
